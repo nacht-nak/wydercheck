@@ -1,0 +1,47 @@
+# Render Blueprint: deploys the Laravel API in backend/ as a Docker web service.
+# Render dashboard -> New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: weather-api
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /up
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: APP_NAME
+        value: Weather API
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      # Paste the output of `php artisan key:generate --show` here in the dashboard.
+      - key: APP_KEY
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: CACHE_STORE
+        value: file
+      - key: SESSION_DRIVER
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      # Supabase Postgres. In Supabase: Connect -> "Session pooler" (IPv4, port 5432).
+      # Paste that URI here, e.g.
+      # postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+      # Your Vercel URL, e.g. https://my-weather.vercel.app (comma-separate several).
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      # Optional: allow Vercel preview URLs, e.g. #^https://my-weather-.*\.vercel\.app$#
+      - key: CORS_ALLOWED_ORIGIN_PATTERN
+        sync: false
