@@ -215,9 +215,7 @@ function App() {
 
         {!data && loading && <div className="card skeleton" aria-label="Loading weather" />}
 
-        <footer>
-          Data from <a href="https://open-meteo.com/">Open-Meteo</a>
-        </footer>
+       
       </main>
     </div>
   )
